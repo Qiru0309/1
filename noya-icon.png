@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NOYA 文创经营舱｜博物馆渠道统包测算工具</title>
+<style>
+:root{
+  --bg:#f6f0e6;
+  --panel:#fffaf1;
+  --ink:#25211c;
+  --muted:#7f7568;
+  --line:#e7d9c5;
+  --blue:#6ca8ff;
+  --blue2:#3d6fba;
+  --yellow:#ffd66b;
+  --orange:#ff9f63;
+  --green:#8bd6a7;
+  --red:#ff7b7b;
+  --shadow:0 18px 45px rgba(37,33,28,.10);
+  --radius:26px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: ui-rounded, "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255,214,107,.38), transparent 30%),
+    radial-gradient(circle at 90% 20%, rgba(108,168,255,.35), transparent 28%),
+    radial-gradient(circle at 50% 90%, rgba(139,214,167,.28), transparent 30%),
+    var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+}
+.app{max-width:1280px;margin:0 auto;padding:28px 20px 60px;}
+.hero{
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:20px;
+  align-items:stretch;
+  margin-bottom:20px;
+}
+.card{
+  background:rgba(255,250,241,.82);
+  border:1px solid rgba(231,217,197,.9);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  backdrop-filter: blur(12px);
+}
+.hero-main{padding:28px;position:relative;overflow:hidden;}
+.hero-main:after{
+  content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;
+  background:conic-gradient(from 180deg, var(--blue), var(--yellow), var(--orange), var(--blue));opacity:.16;
+}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:20px;position:relative;z-index:2;}
+.noya-face{width:58px;height:58px;border-radius:20px;background:#fff;border:3px solid var(--ink);position:relative;box-shadow:8px 8px 0 rgba(37,33,28,.08)}
+.noya-face:before,.noya-face:after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--ink);top:25px;}
+.noya-face:before{left:16px}.noya-face:after{right:16px}
+.star{position:absolute;right:-6px;top:-8px;background:var(--yellow);width:20px;height:20px;clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 56%,79% 91%,50% 70%,21% 91%,32% 56%,2% 35%,39% 35%)}
+h1{font-size:38px;line-height:1.12;margin:0 0 10px;letter-spacing:-.8px;position:relative;z-index:2;}
+.hero-main p{font-size:16px;color:var(--muted);max-width:720px;line-height:1.75;margin:0;position:relative;z-index:2;}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;position:relative;z-index:2;}
+.tag{padding:8px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;color:#5e5348;}
+.hero-side{padding:22px;display:flex;flex-direction:column;gap:14px;}
+.notice{padding:16px;border-radius:20px;background:#ffffff;border:1px solid var(--line);}
+.notice b{display:block;margin-bottom:6px}.notice span{color:var(--muted);font-size:13px;line-height:1.6}
+.grid{display:grid;grid-template-columns:380px 1fr;gap:20px;align-items:start;}
+.panel{padding:22px;}
+.section-title{font-size:18px;margin:0 0 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.section-title small{font-size:12px;font-weight:500;color:var(--muted)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.field{display:flex;flex-direction:column;gap:6px;}
+.field.full{grid-column:1/-1}
+label{font-size:12px;color:#665c51;font-weight:700;}
+input,select,textarea{
+  width:100%;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 12px;
+  font-size:14px;color:var(--ink);outline:none;transition:.2s;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(108,168,255,.15)}
+button{border:0;border-radius:16px;padding:13px 16px;font-weight:800;cursor:pointer;transition:.18s;font-size:14px;}
+.primary{background:var(--ink);color:#fff;box-shadow:0 10px 20px rgba(37,33,28,.16)}
+.primary:hover{transform:translateY(-1px)}
+.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.danger{background:#fff0f0;color:#c84343;border:1px solid #ffd0d0}
+.actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.actions button{flex:1}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px;}
+.kpi{padding:18px;border-radius:22px;background:#fff;border:1px solid var(--line);min-height:108px;position:relative;overflow:hidden;}
+.kpi:after{content:"";position:absolute;right:-20px;bottom:-25px;width:85px;height:85px;border-radius:50%;background:rgba(108,168,255,.12)}
+.kpi .name{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:8px;}
+.kpi .value{font-size:25px;font-weight:900;letter-spacing:-.6px;}
+.kpi .sub{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.4}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+.tab{background:#fff;border:1px solid var(--line);color:#655a4e;padding:10px 14px;border-radius:999px;font-size:13px;font-weight:800;}
+.tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.view{display:none}.view.active{display:block}
+.product-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.product-card{padding:18px;border-radius:24px;background:#fff;border:1px solid var(--line);position:relative;overflow:hidden;}
+.product-card.best{border-color:rgba(139,214,167,.85);box-shadow:0 0 0 4px rgba(139,214,167,.16)}
+.product-card.warn{border-color:rgba(255,123,123,.75);box-shadow:0 0 0 4px rgba(255,123,123,.12)}
+.product-head{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px;}
+.product-name{font-size:17px;font-weight:900}.category{font-size:12px;color:#6b6259;background:#f7f1e8;border-radius:999px;padding:6px 10px;white-space:nowrap}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0;}
+.metric{background:#fbf7ef;border:1px solid #eee0cf;border-radius:16px;padding:10px;}
+.metric b{display:block;font-size:15px}.metric span{font-size:11px;color:var(--muted)}
+.advice{padding:12px;border-radius:16px;background:#f9f4eb;font-size:13px;line-height:1.55;color:#51483f;margin-top:10px;}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;font-size:12px;font-weight:900;margin-right:6px;margin-bottom:6px;}
+.pill.green{background:#eaf8ef;color:#2d8a50}.pill.yellow{background:#fff6d8;color:#9a6a00}.pill.red{background:#fff0f0;color:#bd4141}.pill.blue{background:#edf5ff;color:#3269b7}
+.bar{height:10px;background:#f0e6d8;border-radius:999px;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--yellow));border-radius:999px;max-width:100%}
+.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.category-card{padding:18px;border-radius:22px;background:#fff;border:1px solid var(--line);}
+.category-card h3{margin:0 0 12px;font-size:17px}.category-card p{margin:6px 0;color:var(--muted);font-size:13px}.category-card b{color:var(--ink)}
+.empty{padding:40px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:24px;}
+.footer-note{margin-top:18px;color:var(--muted);font-size:12px;line-height:1.7}.small-btn{padding:8px 10px;border-radius:12px;font-size:12px}.card-actions{display:flex;gap:8px;margin-top:10px}
+@media(max-width:980px){.hero,.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.product-list{grid-template-columns:1fr}.category-grid{grid-template-columns:1fr}.form{grid-template-columns:1fr}}
+@media(max-width:560px){h1{font-size:30px}.kpis{grid-template-columns:1fr}.app{padding:18px 12px 40px}.hero-main,.panel{padding:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="hero">
+    <div class="card hero-main">
+      <div class="brand">
+        <div class="noya-face"><i class="star"></i></div>
+        <div><b>NOYA MUSE OPS</b><br><span style="color:var(--muted);font-size:13px">文创经营舱 · 博物馆渠道统包工具</span></div>
+      </div>
+      <h1>把文创产品从“好看”算到“值得上架”。</h1>
+      <p>面向博物馆固定场地售卖：同时测算渠道利润、税务口径、平效、客单价、SKU 结构、库存周转、补货触发和单品经营建议。默认适配“博物馆结算 + 供应商五折供货 + 13%专票抵扣”的统包渠道模型。</p>
+      <div class="tags">
+        <span class="tag">利润测算</span><span class="tag">平效分析</span><span class="tag">SKU 结构</span><span class="tag">库存补货</span><span class="tag">经营建议</span>
+      </div>
+    </div>
+    <div class="card hero-side">
+      <div class="notice"><b>核心补货公式</b><span>当 当前库存 ≤ 预估日均销量 × 补货周期 × 1.5 时触发补货；同时判断起订量是否健康：起订量 ÷ 日均销量 ≤ 补货周期 × 1.5。</span></div>
+      <div class="notice"><b>税务口径</b><span>默认销项税与进项税均为 13%，以含税结算价换算未税收入/成本，再计算税后毛利。</span></div>
+      <div class="notice"><b>经营判断</b><span>系统会根据毛利率、平效、销售占比、库存天数和售罄率，自动给出“加推 / 观察 / 降陈列 / 淘汰”建议。</span></div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <aside class="card panel">
+      <h2 class="section-title">录入单品 <small>不是表格，按产品卡片管理</small></h2>
+      <div class="form">
+        <div class="field full"><label>产品名称</label><input id="name" placeholder="例：陶鸠短毛绒挂件" /></div>
+        <div class="field"><label>SKU 品类</label><select id="category"><option>毛绒</option><option>冰箱贴</option><option>盲盒</option><option>香薰</option><option>杯垫</option><option>帆布袋</option><option>文具</option><option>饰品</option><option>其他</option></select></div>
+        <div class="field"><label>博物馆销售价 / 元</label><input id="price" type="number" value="100" min="0" step="0.01" /></div>
+        <div class="field"><label>博物馆结算比例</label><input id="museumRate" type="number" value="70" min="0" step="0.1" /></div>
+        <div class="field"><label>供应商结算比例</label><input id="supplierRate" type="number" value="50" min="0" step="0.1" /></div>
+        <div class="field"><label>税率</label><input id="taxRate" type="number" value="13" min="0" step="0.1" /></div>
+        <div class="field"><label>陈列面积 / ㎡</label><input id="area" type="number" value="0.3" min="0.01" step="0.01" /></div>
+        <div class="field"><label>预估日均销量</label><input id="dailySales" type="number" value="3" min="0" step="0.1" /></div>
+        <div class="field"><label>当前库存</label><input id="stock" type="number" value="60" min="0" step="1" /></div>
+        <div class="field"><label>起订量 MOQ</label><input id="moq" type="number" value="100" min="0" step="1" /></div>
+        <div class="field"><label>补货周期 / 天</label><input id="leadTime" type="number" value="15" min="0" step="1" /></div>
+        <div class="field"><label>累计销售件数</label><input id="sold" type="number" value="90" min="0" step="1" /></div>
+        <div class="field"><label>入库总件数</label><input id="received" type="number" value="150" min="0" step="1" /></div>
+        <div class="field full"><label>定位备注</label><textarea id="note" rows="2" placeholder="例：适合入口视觉位 / 亲子客群 / 低价引流款"></textarea></div>
+      </div>
+      <div class="actions"><button class="primary" onclick="addProduct()">加入经营舱</button><button class="ghost" onclick="loadDemo()">加载示例</button></div>
+      <div class="actions"><button class="ghost" onclick="exportData()">导出数据 JSON</button><button class="danger" onclick="clearAll()">清空</button></div>
+      <p class="footer-note">说明：本工具是经营测算原型，可直接本地打开使用。后续可升级为公司内部 Web 系统：账号权限、项目库、供应商库、合同结算、扫码销售导入、自动补货通知。</p>
+    </aside>
+
+    <main>
+      <div class="kpis">
+        <div class="kpi"><div class="name">预计总销售额</div><div class="value" id="kpiRevenue">¥0</div><div class="sub">按博物馆销售价 × 销量</div></div>
+        <div class="kpi"><div class="name">税后毛利</div><div class="value" id="kpiProfit">¥0</div><div class="sub">未税收入 - 未税成本</div></div>
+        <div class="kpi"><div class="name">平均平效</div><div class="value" id="kpiArea">¥0/㎡</div><div class="sub">销售额 ÷ 陈列面积</div></div>
+        <div class="kpi"><div class="name">建议客单价</div><div class="value" id="kpiBasket">¥0</div><div class="sub">按热销 SKU 组合推理</div></div>
+      </div>
+      <div class="card panel">
+        <div class="tabs">
+          <button class="tab active" onclick="switchView('products',this)">单品经营卡</button>
+          <button class="tab" onclick="switchView('category',this)">SKU 品类分析</button>
+          <button class="tab" onclick="switchView('strategy',this)">NOYA 经营建议</button>
+        </div>
+        <div id="products" class="view active"><div id="productList" class="product-list"></div></div>
+        <div id="category" class="view"><div id="categoryList" class="category-grid"></div></div>
+        <div id="strategy" class="view"><div id="strategyBox"></div></div>
+      </div>
+    </main>
+  </section>
+</div>
+<script>
+let products = JSON.parse(localStorage.getItem('noyaProducts') || '[]');
+const fmt = n => '¥' + (isFinite(n)? n:0).toLocaleString('zh-CN',{maximumFractionDigits:2});
+const pct = n => (isFinite(n)? n:0).toFixed(1) + '%';
+function val(id){return document.getElementById(id).value}
+function num(id){return parseFloat(val(id)) || 0}
+function calc(p){
+  const tax = p.taxRate/100;
+  const museumGross = p.price * p.museumRate/100;
+  const supplierGross = p.price * p.supplierRate/100;
+  const incomeNet = museumGross/(1+tax);
+  const costNet = supplierGross/(1+tax);
+  const outputTax = museumGross - incomeNet;
+  const inputTax = supplierGross - costNet;
+  const vatPayable = Math.max(outputTax - inputTax,0);
+  const profit = incomeNet - costNet;
+  const margin = incomeNet ? profit/incomeNet*100 : 0;
+  const revenue = p.price * p.sold;
+  const settlementRevenue = museumGross * p.sold;
+  const areaEfficiency = p.area ? revenue/p.area : 0;
+  const profitAreaEfficiency = p.area ? profit*p.sold/p.area : 0;
+  const stockDays = p.dailySales ? p.stock/p.dailySales : 9999;
+  const safetyStock = p.dailySales * p.leadTime * 1.5;
+  const reorder = p.stock <= safetyStock;
+  const moqHealthy = p.dailySales ? (p.moq/p.dailySales) <= (p.leadTime*1.5) : false;
+  const suggestedOrder = reorder ? Math.max(p.moq, Math.ceil(safetyStock - p.stock + p.dailySales*p.leadTime)) : 0;
+  const sellThrough = p.received ? p.sold/p.received*100 : 0;
+  const score = Math.min(100, Math.max(0, margin*0.35 + Math.min(areaEfficiency/80,35) + Math.min(sellThrough*.25,25) - Math.max(stockDays-45,0)*.25));
+  return {museumGross,supplierGross,incomeNet,costNet,outputTax,inputTax,vatPayable,profit,margin,revenue,settlementRevenue,areaEfficiency,profitAreaEfficiency,stockDays,safetyStock,reorder,moqHealthy,suggestedOrder,sellThrough,score};
+}
+function addProduct(){
+  const p = {id:Date.now(), name:val('name') || '未命名单品', category:val('category'), price:num('price'), museumRate:num('museumRate'), supplierRate:num('supplierRate'), taxRate:num('taxRate'), area:num('area'), dailySales:num('dailySales'), stock:num('stock'), moq:num('moq'), leadTime:num('leadTime'), sold:num('sold'), received:num('received'), note:val('note')};
+  products.unshift(p); save(); render();
+  document.getElementById('name').value=''; document.getElementById('note').value='';
+}
+function removeProduct(id){products=products.filter(p=>p.id!==id);save();render()}
+function save(){localStorage.setItem('noyaProducts', JSON.stringify(products))}
+function clearAll(){if(confirm('确认清空全部产品？')){products=[];save();render()}}
+function loadDemo(){
+  products = [
+    {id:1,name:'彩绘陶鸠短毛绒挂件',category:'毛绒',price:89,museumRate:68,supplierRate:50,taxRate:13,area:.45,dailySales:6,stock:80,moq:120,leadTime:18,sold:260,received:360,note:'入口视觉位，亲子客群，高转化'},
+    {id:2,name:'力士像解压捏捏乐',category:'盲盒',price:59,museumRate:70,supplierRate:48,taxRate:13,area:.28,dailySales:8,stock:55,moq:200,leadTime:20,sold:410,received:520,note:'低价引流，适合收银台附近'},
+    {id:3,name:'陶鸠纹样珐琅冰箱贴',category:'冰箱贴',price:39,museumRate:72,supplierRate:45,taxRate:13,area:.18,dailySales:12,stock:70,moq:300,leadTime:12,sold:620,received:760,note:'高平效、小面积陈列'},
+    {id:4,name:'博物馆纹样香薰石',category:'香薰',price:129,museumRate:65,supplierRate:52,taxRate:13,area:.55,dailySales:2,stock:90,moq:100,leadTime:25,sold:68,received:180,note:'礼品客单价提升款'},
+    {id:5,name:'NOYA 联名帆布袋',category:'帆布袋',price:79,museumRate:70,supplierRate:50,taxRate:13,area:.65,dailySales:3,stock:120,moq:150,leadTime:16,sold:155,received:300,note:'品牌露出款，需优化陈列'}
+  ]; save(); render();
+}
+function grade(c){
+  if(c.score>=70) return ['加推','green'];
+  if(c.score>=48) return ['观察','yellow'];
+  return ['降陈列','red'];
+}
+function advice(p,c,share){
+  let arr=[];
+  if(c.margin>=25) arr.push('利润结构健康，可作为主推或组合销售核心款。');
+  else arr.push('毛利偏低，建议重新谈供应商比例或提高博物馆结算比例。');
+  if(c.reorder) arr.push('库存已进入补货预警，需要准备下单。');
+  if(!c.moqHealthy) arr.push('MOQ 偏重，可能造成库存压力，建议拆批或与供应商谈小单快反。');
+  if(c.areaEfficiency>8000) arr.push('平效较高，适合保留黄金陈列位。');
+  if(c.stockDays>60) arr.push('库存天数偏高，建议减少陈列面积或做套装带动。');
+  if(share>25) arr.push('销售占比较高，需重点保障不断货。');
+  return arr.join(' ');
+}
+function render(){
+  const list = document.getElementById('productList');
+  if(!products.length){list.innerHTML='<div class="empty">还没有产品。先录入一个 SKU，或点击左侧“加载示例”。</div>'; updateKpis(); renderCategory(); renderStrategy(); return;}
+  const totalRevenue = products.reduce((s,p)=>s+calc(p).revenue,0);
+  list.innerHTML = products.map(p=>{
+    const c=calc(p), share=totalRevenue?c.revenue/totalRevenue*100:0, g=grade(c);
+    const cls = g[1]==='green'?'best':g[1]==='red'?'warn':'';
+    return `<div class="product-card ${cls}">
+      <div class="product-head"><div><div class="product-name">${p.name}</div><div style="color:var(--muted);font-size:12px;margin-top:4px">${p.note||'暂无备注'}</div></div><span class="category">${p.category}</span></div>
+      <span class="pill ${g[1]}">${g[0]}</span><span class="pill blue">销售占比 ${pct(share)}</span>${c.reorder?'<span class="pill red">补货预警</span>':'<span class="pill green">库存安全</span>'}
+      <div class="metrics">
+        <div class="metric"><b>${fmt(c.profit)}</b><span>单件税后毛利</span></div>
+        <div class="metric"><b>${pct(c.margin)}</b><span>未税毛利率</span></div>
+        <div class="metric"><b>${fmt(c.areaEfficiency)}/㎡</b><span>销售平效</span></div>
+        <div class="metric"><b>${Math.round(c.stockDays)} 天</b><span>库存可售天数</span></div>
+        <div class="metric"><b>${pct(c.sellThrough)}</b><span>售罄率</span></div>
+        <div class="metric"><b>${c.suggestedOrder?c.suggestedOrder+' 件':'暂不补'}</b><span>建议补货量</span></div>
+      </div>
+      <div style="font-size:12px;color:var(--muted)">博物馆含税结算 ${fmt(c.museumGross)} / 供应商含税结算 ${fmt(c.supplierGross)} / 进销税差 ${fmt(c.vatPayable)}</div>
+      <div class="bar"><i style="width:${c.score}%"></i></div>
+      <div class="advice">${advice(p,c,share)}</div>
+      <div class="card-actions"><button class="small-btn ghost" onclick="duplicateProduct(${p.id})">复制</button><button class="small-btn danger" onclick="removeProduct(${p.id})">删除</button></div>
+    </div>`
+  }).join('');
+  updateKpis(); renderCategory(); renderStrategy();
+}
+function duplicateProduct(id){const p=products.find(x=>x.id===id); if(p){products.unshift({...p,id:Date.now(),name:p.name+' 副本'});save();render()}}
+function updateKpis(){
+  const totals = products.reduce((a,p)=>{const c=calc(p);a.rev+=c.revenue;a.profit+=c.profit*p.sold;a.area+=p.area;a.units+=p.sold;return a},{rev:0,profit:0,area:0,units:0});
+  document.getElementById('kpiRevenue').innerText=fmt(totals.rev);
+  document.getElementById('kpiProfit').innerText=fmt(totals.profit);
+  document.getElementById('kpiArea').innerText=fmt(totals.area?totals.rev/totals.area:0)+'/㎡';
+  const sorted=[...products].sort((a,b)=>calc(b).score-calc(a).score).slice(0,3);
+  const basket = sorted.length ? sorted.reduce((s,p)=>s+p.price,0)/Math.max(1,Math.min(2,sorted.length))*1.15 : 0;
+  document.getElementById('kpiBasket').innerText=fmt(basket);
+}
+function renderCategory(){
+  const box=document.getElementById('categoryList');
+  if(!products.length){box.innerHTML='<div class="empty">暂无 SKU 品类数据。</div>';return}
+  const totalRev=products.reduce((s,p)=>s+calc(p).revenue,0), totalProfit=products.reduce((s,p)=>s+calc(p).profit*p.sold,0);
+  const map={}; products.forEach(p=>{const c=calc(p); if(!map[p.category])map[p.category]={count:0,rev:0,profit:0,area:0,units:0}; map[p.category].count++; map[p.category].rev+=c.revenue; map[p.category].profit+=c.profit*p.sold; map[p.category].area+=p.area; map[p.category].units+=p.sold;});
+  box.innerHTML=Object.entries(map).sort((a,b)=>b[1].rev-a[1].rev).map(([k,v])=>`<div class="category-card"><h3>${k}</h3><p>SKU 数：<b>${v.count}</b></p><p>销售额：<b>${fmt(v.rev)}</b>，占比 <b>${pct(totalRev?v.rev/totalRev*100:0)}</b></p><p>税后毛利：<b>${fmt(v.profit)}</b>，占比 <b>${pct(totalProfit?v.profit/totalProfit*100:0)}</b></p><p>品类平效：<b>${fmt(v.area?v.rev/v.area:0)}/㎡</b></p><p>经营建议：<b>${v.rev/Math.max(totalRev,1)>0.35?'核心品类，保障补货':v.profit/Math.max(totalProfit,1)>0.25?'利润品类，可做套装':'补充品类，控制陈列面积'}</b></p></div>`).join('');
+}
+function renderStrategy(){
+  const box=document.getElementById('strategyBox');
+  if(!products.length){box.innerHTML='<div class="empty">录入产品后，NOYA 会自动生成经营建议。</div>';return}
+  const rows=products.map(p=>({p,c:calc(p)})).sort((a,b)=>b.c.score-a.c.score);
+  const top=rows[0], low=rows[rows.length-1];
+  const alerts=rows.filter(x=>x.c.reorder).length;
+  const highStock=rows.filter(x=>x.c.stockDays>60).length;
+  const avgMargin=rows.reduce((s,x)=>s+x.c.margin,0)/rows.length;
+  box.innerHTML=`<div class="product-card best"><div class="product-name">NOYA 经营结论</div>
+    <div class="advice">当前最值得加推的 SKU 是 <b>${top.p.name}</b>，综合得分最高；当前最需要复盘的是 <b>${low.p.name}</b>，建议检查毛利、陈列面积、动销或供应商 MOQ。整体平均未税毛利率约 <b>${pct(avgMargin)}</b>。</div>
+    <div class="metrics"><div class="metric"><b>${alerts} 个</b><span>补货预警 SKU</span></div><div class="metric"><b>${highStock} 个</b><span>高库存 SKU</span></div><div class="metric"><b>${rows.length} 个</b><span>当前 SKU 总数</span></div></div>
+    <div class="advice"><b>运营动作：</b>1）高平效小件放在收银/出口动线；2）高客单价礼品款与低价引流款做组合；3）连续低毛利且低动销 SKU 降低陈列面积；4）MOQ 不健康的产品优先谈小单快反；5）销售占比超过 25% 的单品设置安全库存，不允许断货。</div>
+    <div class="advice"><b>客单价模型：</b>建议客单价不是简单均价，而是“引流款 + 利润款 / 礼品款”的组合推理。可用高动销低价 SKU 承接游客冲动消费，再用高毛利、高故事性的产品提升连带购买。</div>
+  </div>`;
+}
+function switchView(id,el){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active')}
+function exportData(){
+  const blob = new Blob([JSON.stringify(products,null,2)],{type:'application/json'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='noya-muse-ops-data.json'; a.click(); URL.revokeObjectURL(url);
+}
+render();
+</script>
+</body>
+</html>
